@@ -6,6 +6,15 @@ local:
   service: Disk
   root: <%= Rails.root.join("storage") %>
 
+minio:
+  service: S3
+  access_key_id: dummy_access_key
+  secret_access_key: dummy_secret_key
+  endpoint: http://minio:9000
+  bucket: <%= "#{Rails.env}-assets-bucket" %>
+  region: ap-northeast-1
+  force_path_style: true
+
 # Use bin/rails credentials:edit to set the AWS secrets (as aws:access_key_id|secret_access_key)
 # amazon:
 #   service: S3

@@ -1,0 +1,12 @@
+<div id="<%= dom_id user %>">
+  <div>
+    <strong>Name:</strong>
+    <%= user.name %>
+  </div>
+
+  <div>
+    <strong>Avatar:</strong>
+    <%= link_to user.avatar.filename, user.avatar if user.avatar.attached? %>
+  </div>
+
+</div>
